@@ -1,23 +1,25 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState, useEffect } from "react";
+import FeedbackForm from "./FeedbackForm";
+import FeedbackList from "./FeedbackList";
 
 function App() {
+  const [feedbacks, setFeedbacks] = useState([]);
+
+  const fetchFeedbacks = async () => {
+    const res = await fetch("http://localhost:5000/feedback");
+    const data = await res.json();
+    setFeedbacks(data);
+  };
+
+  useEffect(() => {
+    fetchFeedbacks();
+  }, []);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div style={{ padding: "20px", fontFamily: "Arial" }}>
+      <h1>Feedback Form</h1>
+      <FeedbackForm onSubmit={fetchFeedbacks} />
+      <FeedbackList feedbacks={feedbacks} />
     </div>
   );
 }
